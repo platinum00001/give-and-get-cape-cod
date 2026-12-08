@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Give &amp; Get Cape Cod</title>
+  <meta name="description" content="What Give and Get Cape Cod stores on your device, and what stays off the public board.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var saved = "";
+      try { saved = localStorage.getItem("gag.theme") || ""; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", (saved && allowed[saved] && saved) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack doc" id="main">
+    <p><a href="./">Back to Give &amp; Get Cape Cod</a></p>
+    <h1>Privacy</h1>
+    <p>Give &amp; Get Cape Cod is a free board for usable items, from Platinum Limo (James Sweet) in Falmouth, Massachusetts. It sits beside <a href="https://healthandwellnessmaps.com/who-did-you-help/">Who Did You Help?</a>, <a href="https://clubsforlove.com/">Clubs for Love</a>, and <a href="https://healthandwellnessmaps.com/">Health and Wellness Maps</a>. This page says what the site keeps, and what it does not show.</p>
+    <h2>On this device</h2>
+    <p>Listings you post, photos you attach, your first name, the town you last used, contact asks, and a random device token stay in this browser (localStorage). A photo stays on this device in this version. It is not uploaded.</p>
+    <h2>Phone numbers and email addresses</h2>
+    <p>A listing can include a phone number or email so someone can reach you. That detail is not part of the public card. Someone who wants the item sends a short note and their own phone or email. You see the note first. Their contact, and yours, are shown only after you approve, and only in the private list on the devices involved. The board itself does not print them.</p>
+    <p>Please don’t put a phone number, email address, or street address in the title or the pickup note. The form refuses those. Meet in a public place.</p>
+    <h2>On the shared board, when Supabase is connected</h2>
+    <p>A listing sends the kind (offer or request), title, category, condition, town, price if there is one, pickup note, an optional first name, and the private contact. The private contact is stored in a table the public cannot read. The public view <code>gag.listings_public</code> has no contact columns. Contact asks are written through a database function. Reading them back requires the same device token, and a contact value is returned only after approval.</p>
+    <p>There is no account. The device token is an id this browser made up. It is not your name.</p>
+    <h2>What this site does not do</h2>
+    <p>No analytics. No advertising pixels. No Facebook login and no Facebook posting. Points you log on Who Did You Help are a personal record. They are not a donation and they do not raise money.</p>
+    <h2>Children</h2>
+    <p>The board is family-friendly. Please don’t enter a child’s full name, school, phone number, or address. Kids’ items are welcome. A child’s contact details are not.</p>
+    <p>See also <a href="terms.html">terms</a> and <a href="data-deletion.html">data deletion</a>. Last updated December 8, 2026.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "summary": "Weapons, drugs, alcohol, medications, recalled items, and live animals are not allowed.",
+  "groups": [
+    {
+      "id": "weapons",
+      "label": "Weapons",
+      "terms": ["firearm", "gun", "rifle", "pistol", "handgun", "ammunition", "ammo", "taser", "switchblade", "explosive"]
+    },
+    {
+      "id": "drugs",
+      "label": "Drugs",
+      "terms": ["marijuana", "cannabis", "cocaine", "heroin", "fentanyl", "meth", "weed"]
+    },
+    {
+      "id": "alcohol",
+      "label": "Alcohol",
+      "terms": ["alcohol", "beer", "wine", "liquor", "booze", "vodka", "whiskey", "whisky", "rum", "tequila"]
+    },
+    {
+      "id": "medications",
+      "label": "Medications",
+      "terms": ["medication", "prescription", "pharmacy", "antibiotic", "insulin"]
+    },
+    {
+      "id": "recalled",
+      "label": "Recalled items",
+      "terms": ["recalled"]
+    },
+    {
+      "id": "animals",
+      "label": "Live animals",
+      "terms": ["live animal", "puppy", "kitten", "pet for sale"]
+    }
+  ]
+}

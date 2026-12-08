@@ -1,0 +1,19 @@
+{
+  "tagline": "Usable things, passed along on Cape Cod.",
+  "lede": "Offer what you can spare, or ask for what you need. Free or a fair price. No fees, no accounts.",
+  "sampleBanner": "Sample listings are marked Sample, plus anything you save in this browser. Phone numbers and email addresses are not on the cards.",
+  "remoteBanner": "Live board. Listings that pass the filter show right away. A phone number or email is shared only after the person who posted approves an ask.",
+  "syncBanner": "The shared board didn’t load. What you see is saved in this browser, including samples.",
+  "loadingBanner": "Loading the board…",
+  "safety": "Meet in a public place. Don’t post a home address. In an emergency, call 911.",
+  "prohibited": "This board can’t list weapons, drugs, alcohol, medications, recalled items, or live animals.",
+  "pii": "Leave phone numbers, email addresses, and street addresses out of the description. A private contact stays off the board until you approve an ask.",
+  "contactSaved": "Your ask was saved. The person who posted this approves before any phone or email is shared. Nothing on the card shows a contact.",
+  "contactWaiting": "Waiting for the lister. Your phone or email is not on the public card.",
+  "contactApproved": "Approved. The contact below is only in this private list on your device.",
+  "emptyBoard": "Nothing on the board matches. Try another town, or post what you have or what you need.",
+  "pointsNote": "Giving something away, or filling a request, can count on Who Did You Help. Points are a personal record of showing up. They are not a donation and they do not raise money.",
+  "privacyNote": "Your phone or email is stored for this listing and is never printed on the board. You approve each ask before it is revealed.",
+  "alcoholNote": "This is a recovery-friendly board. Please don’t list alcohol, or anything meant for drinking it.",
+  "coordinator": "The message goes to the person who posted the listing. This button does not publish anyone’s phone number or email."
+}

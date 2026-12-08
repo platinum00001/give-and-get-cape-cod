@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give &amp; Get Cape Cod</title>
+  <meta name="description" content="Offer usable items for free or for sale, or ask for what you need, on Cape Cod. Phone numbers and emails stay hidden until the lister approves.">
+  <meta name="theme-color" content="#2f5c40">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Give &amp; Get Cape Cod">
+  <meta property="og:description" content="Usable things, passed along on Cape Cod. Free or a fair price. Contact details stay private until you approve.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var params = new URLSearchParams(location.search);
+      var fromQuery = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("gag.theme") || ""; } catch (e) {}
+      var theme = (fromQuery && allowed[fromQuery] && fromQuery) || (saved && allowed[saved] && saved) || "rtr";
+      document.documentElement.setAttribute("data-theme", theme);
+      if (fromQuery && allowed[fromQuery]) {
+        try { localStorage.setItem("gag.theme", fromQuery); } catch (e) {}
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect class="logo-ground" width="48" height="48" rx="14"/>
+          <circle class="logo-sun" cx="34" cy="14" r="5"/>
+          <path class="logo-mark" d="M10 24h12M16 18v12"/>
+          <path class="logo-mark gold" d="M28 34c3.2-4 6.2-4 9.4 0"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Cape Cod, Massachusetts</p>
+          <h1>Give &amp; Get Cape Cod</h1>
+          <p class="lede">Offer what you can spare, or ask for what you need. Free or a fair price. From Platinum Limo, beside Who Did You Help.</p>
+        </div>
+      </div>
+      <nav aria-label="Our sites">
+        <ul class="sites">
+          <li><a href="https://healthandwellnessmaps.com/">Health and Wellness Maps</a></li>
+          <li><a href="https://healthandwellnessmaps.com/who-did-you-help/">Who Did You Help?</a></li>
+          <li><a href="./" aria-current="page">Give &amp; Get Cape Cod</a></li>
+          <li><a href="https://clubsforlove.com/">Clubs for Love</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="banner">
+    <div class="wrap">
+      <p>Family board for usable things. Meet in a public place. No weapons, drugs, alcohol, medicines, recalled items, or live animals. In an emergency, call 911.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap stack">
+    <p class="eyebrow">Usable things, passed along on Cape Cod.</p>
+    <section class="how" aria-label="How it works">
+      <article class="card">
+        <h2>Offer</h2>
+        <p>Put a usable item up for free, or with a fair price. Furniture, clothes, kids’ things, kitchen, tools, sports, books, and the rest.</p>
+      </article>
+      <article class="card">
+        <h2>Request</h2>
+        <p>Say what you need, and the town. The board looks for an offer of the same kind of thing.</p>
+      </article>
+      <article class="card">
+        <h2>Keep it kind</h2>
+        <p>Ask to contact. Your phone or email stays off the card until the lister approves. Giving it away can count on <a href="https://healthandwellnessmaps.com/who-did-you-help/">Who Did You Help?</a></p>
+      </article>
+    </section>
+
+    <section id="board" aria-labelledby="board-heading">
+      <h2 id="board-heading">On the board</h2>
+      <p class="fine" id="board-banner"></p>
+      <div class="toolbar">
+        <div class="toolbar-grid">
+          <div class="field">
+            <label for="q">Search</label>
+            <input id="q" type="search" maxlength="80" placeholder="Bike, lamp, Hyannis…">
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"></select>
+          </div>
+          <div class="field">
+            <label for="filter-town">Town</label>
+            <select id="filter-town"></select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="chips" id="kind-filters" role="group" aria-label="Listing type">
+            <button type="button" class="chip" data-kind="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-kind="offer" aria-pressed="false">Offers</button>
+            <button type="button" class="chip" data-kind="request" aria-pressed="false">Requests</button>
+          </div>
+        </div>
+      </div>
+      <p id="flash" class="success" role="status" tabindex="-1" hidden></p>
+      <p class="meta" id="result-count" aria-live="polite"></p>
+      <div class="card match" id="matches" hidden></div>
+      <div class="board" id="listings"></div>
+    </section>
+
+    <div class="split">
+      <section class="card panel" id="post" aria-labelledby="post-heading">
+        <form id="post-form" novalidate>
+          <h2 id="post-heading">Post on the board</h2>
+          <p class="callout">Usable household things only. No alcohol, even empty bottles or barware. Your phone or email is saved for this listing and is never printed on the card. You approve each ask first.</p>
+          <div class="field">
+            <fieldset>
+              <legend>What is this?</legend>
+              <div class="chips" id="post-kind">
+                <button type="button" class="chip" data-kind="offer" aria-pressed="true">Offer</button>
+                <button type="button" class="chip" data-kind="request" aria-pressed="false">Request</button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="post-title">Title</label>
+            <input id="post-title" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="post-category">Category</label>
+            <select id="post-category" required></select>
+          </div>
+          <div class="field">
+            <label for="post-condition">Condition</label>
+            <select id="post-condition" required></select>
+          </div>
+          <div class="field">
+            <label for="post-town">Town</label>
+            <select id="post-town" required></select>
+          </div>
+          <div class="field" id="price-wrap">
+            <fieldset>
+              <legend>Price</legend>
+              <div class="chips" id="price-mode">
+                <button type="button" class="chip" data-price="free" aria-pressed="true">Free</button>
+                <button type="button" class="chip" data-price="sale" aria-pressed="false">For sale</button>
+              </div>
+            </fieldset>
+            <label id="post-price-label" for="post-price" hidden>Price in dollars</label>
+            <input id="post-price" inputmode="numeric" min="1" max="5000" step="1" hidden>
+          </div>
+          <div class="field">
+            <label for="post-pickup">Pickup notes <span class="fine">(optional, no address or phone)</span></label>
+            <textarea id="post-pickup" maxlength="280" placeholder="Meet at a library parking lot."></textarea>
+          </div>
+          <div class="field">
+            <label for="post-photo">Photo <span class="fine">(optional, stays in this browser for now)</span></label>
+            <input id="post-photo" type="file" accept="image/*">
+            <img id="photo-preview" class="preview" alt="" hidden>
+          </div>
+          <div class="field">
+            <label for="post-name">Your first name <span class="fine">(optional)</span></label>
+            <input id="post-name" maxlength="40" autocomplete="nickname" placeholder="A neighbor">
+          </div>
+          <div class="field">
+            <label for="post-method">Private contact</label>
+            <select id="post-method">
+              <option value="phone">Phone</option>
+              <option value="email">Email</option>
+            </select>
+            <p class="hint">Only shared if you approve someone’s ask. Never shown on the board.</p>
+          </div>
+          <div class="field">
+            <label for="post-contact">Phone or email</label>
+            <input id="post-contact" maxlength="80" autocomplete="off" required>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="post-hp">Leave blank</label>
+            <input id="post-hp" tabindex="-1" autocomplete="off">
+          </div>
+          <p id="post-error" class="alert" role="alert" tabindex="-1" hidden></p>
+          <p id="post-success" class="success" role="status" tabindex="-1" hidden></p>
+          <button type="submit" class="button" id="post-submit">Post an offer</button>
+          <p class="fine">By posting you agree to the <a href="terms.html">terms</a>. Points on Who Did You Help are a personal record, not a donation.</p>
+        </form>
+      </section>
+      <section class="card panel" id="mine" aria-labelledby="mine-heading">
+        <h2 id="mine-heading">On this device</h2>
+        <h3>Your listings</h3>
+        <div id="mine-listings"></div>
+        <h3>Asks to contact you</h3>
+        <div id="inbox"></div>
+        <h3>Asks you sent</h3>
+        <div id="outgoing"></div>
+      </section>
+    </div>
+
+    <section class="give" aria-labelledby="deed-heading">
+      <h2 id="deed-heading">Count it as a deed</h2>
+      <p>Giving an item away, or filling a request, can be logged on Who Did You Help. Each card has a Log this as a deed link that opens the kindness log with the town filled in.</p>
+      <p class="fine">Points are a personal record of showing up. They are not a donation and they do not raise money. Root to Rise / Inspiration Is Everywhere in Falmouth is the community those deeds sit beside. <a href="https://roottorisema.org/">Root to Rise</a></p>
+      <p><a class="button light" href="https://healthandwellnessmaps.com/who-did-you-help/">Open Who Did You Help?</a></p>
+    </section>
+    <noscript><p>This page needs JavaScript to show the board, send a contact ask, and build the deed link.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Give &amp; Get Cape Cod.</strong> From Platinum Limo (James Sweet), Falmouth, Massachusetts.</p>
+      <p>A sister project of <a href="https://healthandwellnessmaps.com/who-did-you-help/">Who Did You Help?</a>, and a companion to Root to Rise / Inspiration Is Everywhere. Golf clubs that should be given, not sold, can go through <a href="https://clubsforlove.com/">Clubs for Love</a>.</p>
+      <nav aria-label="Our sites">
+        <ul class="sites">
+          <li><a href="https://healthandwellnessmaps.com/">Health and Wellness Maps</a></li>
+          <li><a href="https://healthandwellnessmaps.com/who-did-you-help/">Who Did You Help?</a></li>
+          <li><a href="./">Give &amp; Get Cape Cod</a></li>
+          <li><a href="https://clubsforlove.com/">Clubs for Love</a></li>
+          <li><a href="https://roottorisema.org/">Root to Rise</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="data-deletion.html">Data deletion</a></li>
+        </ul>
+      </nav>
+      <p>
+        <label for="theme-select">Color theme</label>
+        <select id="theme-select">
+          <option value="rtr">Root to Rise</option>
+          <option value="harbour">Harbour</option>
+          <option value="night">Night</option>
+          <option value="clubs">Clubs</option>
+        </select>
+      </p>
+      <p><button type="button" class="text-button" id="reset-demo">Reset this browser</button></p>
+      <p class="fine">Version 1. Not live yet. No accounts, no analytics, and no Facebook posting. Your contact details stay off the public cards.</p>
+    </div>
+  </footer>
+  <dialog id="contact-dialog" aria-labelledby="contact-heading">
+    <form id="contact-form" novalidate>
+      <h2 id="contact-heading">Ask to contact <span id="contact-heading-title"></span></h2>
+      <p class="callout">Your note goes to the person who posted this. Your phone or email is not put on the card. They see it only if they approve.</p>
+      <div class="field">
+        <label for="contact-message">Note</label>
+        <textarea id="contact-message" maxlength="280" required placeholder="I can meet this week at a public parking lot."></textarea>
+      </div>
+      <div class="field">
+        <label for="contact-name">Your first name <span class="fine">(optional)</span></label>
+        <input id="contact-name" maxlength="40" autocomplete="nickname">
+      </div>
+      <div class="field">
+        <label for="contact-method">How they can reply, after they approve</label>
+        <select id="contact-method">
+          <option value="phone">Phone</option>
+          <option value="email">Email</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="contact-value">Phone or email</label>
+        <input id="contact-value" maxlength="80" autocomplete="off" required>
+      </div>
+      <input id="contact-listing-id" type="hidden">
+      <div class="hp" aria-hidden="true">
+        <label for="contact-hp">Leave blank</label>
+        <input id="contact-hp" tabindex="-1" autocomplete="off">
+      </div>
+      <p id="contact-error" class="alert" role="alert" tabindex="-1" hidden></p>
+      <p id="contact-success" class="success" role="status" tabindex="-1" hidden></p>
+      <div class="row-actions">
+        <button type="submit" class="button" id="contact-submit">Send ask</button>
+        <button type="button" class="button secondary" id="contact-cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

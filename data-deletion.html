@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data deletion · Give &amp; Get Cape Cod</title>
+  <meta name="description" content="How to delete Give and Get Cape Cod data from this browser and from the shared board.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var saved = "";
+      try { saved = localStorage.getItem("gag.theme") || ""; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", (saved && allowed[saved] && saved) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack doc" id="main">
+    <p><a href="./">Back to Give &amp; Get Cape Cod</a></p>
+    <h1>Data deletion</h1>
+    <p>This page is how to delete data from Give &amp; Get Cape Cod.</p>
+    <h2>On this browser</h2>
+    <p>Use “Reset this browser” on the home page, or clear site data for this site in your browser. That removes listings you saved here, photos, contact asks, and the device token’s copy in this browser. A listing that was already accepted on the shared board stays until it is deleted there.</p>
+    <h2>On the shared board</h2>
+    <p>Ask Platinum Limo (James Sweet) in Falmouth, Massachusetts, to delete the row. Tell him the approximate date, the town, and the title. You do not need to send the phone number again. He can delete the listing and its contact asks in the <code>gag</code> schema. Deleting the listing removes the private contact stored with it.</p>
+    <p>Taking a listing down on the home page hides it on this device right away. When the database is connected, the same action marks it removed so it leaves the public view.</p>
+    <h2>Photos</h2>
+    <p>In this version a photo never leaves the browser. Resetting this browser deletes it. There is no photo library on the server yet.</p>
+    <p>See also <a href="privacy.html">privacy</a>. Last updated December 8, 2026.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[
+  { "id": "Bourne, MA", "label": "Bourne" },
+  { "id": "Sandwich, MA", "label": "Sandwich" },
+  { "id": "Falmouth, MA", "label": "Falmouth" },
+  { "id": "Mashpee, MA", "label": "Mashpee" },
+  { "id": "Barnstable, MA", "label": "Barnstable (Hyannis)", "aliases": ["Hyannis", "Centerville", "Osterville", "Cotuit"] },
+  { "id": "Yarmouth, MA", "label": "Yarmouth" },
+  { "id": "Dennis, MA", "label": "Dennis" },
+  { "id": "Harwich, MA", "label": "Harwich" },
+  { "id": "Brewster, MA", "label": "Brewster" },
+  { "id": "Chatham, MA", "label": "Chatham" },
+  { "id": "Orleans, MA", "label": "Orleans" },
+  { "id": "Eastham, MA", "label": "Eastham" },
+  { "id": "Wellfleet, MA", "label": "Wellfleet" },
+  { "id": "Truro, MA", "label": "Truro" },
+  { "id": "Provincetown, MA", "label": "Provincetown" }
+]
