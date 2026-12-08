@@ -1,0 +1,7 @@
+[
+  { "id": "like-new", "label": "Like new", "offers": true, "requests": true },
+  { "id": "good", "label": "Good", "offers": true, "requests": true },
+  { "id": "fair", "label": "Fair", "offers": true, "requests": true },
+  { "id": "parts", "label": "For parts", "offers": true, "requests": true },
+  { "id": "any", "label": "Any condition is fine", "offers": false, "requests": true }
+]

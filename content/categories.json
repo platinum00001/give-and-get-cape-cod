@@ -1,0 +1,11 @@
+[
+  { "id": "furniture", "label": "Furniture" },
+  { "id": "clothing", "label": "Clothing" },
+  { "id": "kids", "label": "Kids & baby" },
+  { "id": "kitchen", "label": "Kitchen" },
+  { "id": "tools", "label": "Tools" },
+  { "id": "sports", "label": "Sports", "note": "Includes golf clubs." },
+  { "id": "electronics", "label": "Electronics" },
+  { "id": "books", "label": "Books" },
+  { "id": "other", "label": "Other" }
+]

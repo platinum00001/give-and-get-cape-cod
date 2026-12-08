@@ -1,0 +1,13 @@
+{
+  "defaultTheme": "rtr",
+  "themes": ["rtr", "harbour", "night", "clubs"],
+  "listingsPerDevicePerDay": 8,
+  "contactsPerDevicePerDay": 12,
+  "reportsToHide": 3,
+  "defaultTown": "Falmouth, MA",
+  "maxPriceDollars": 5000,
+  "wdyhDeedUrl": "https://healthandwellnessmaps.com/who-did-you-help/",
+  "deedType": "gave-items",
+  "golfDeedType": "golf-clubs",
+  "clubsUrl": "https://clubsforlove.com/"
+}
