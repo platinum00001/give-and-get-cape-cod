@@ -122,9 +122,13 @@ groups.forEach((group) => {
 });
 
 const configJs = fs.readFileSync(path.join(root, "js", "config.js"), "utf8");
-if (!/SUPABASE_URL:\s*""/.test(configJs) || !/SUPABASE_ANON_KEY:\s*""/.test(configJs)) {
-  fail("js/config.js must ship with an empty Supabase URL and anon key.");
+// Either empty (sample board) or the public project URL plus a publishable key.
+const urlOk = /SUPABASE_URL:\s*"(|https:\/\/[a-z0-9]+\.supabase\.co)"/.test(configJs);
+const keyOk = /SUPABASE_ANON_KEY:\s*"(|sb_publishable_[A-Za-z0-9_-]+)"/.test(configJs);
+if (!urlOk || !keyOk) {
+  fail("js/config.js must be empty or hold only the project URL and a sb_publishable_ key.");
 }
+if (/sb_secret_|eyJ[A-Za-z0-9_-]{10,}\./.test(configJs)) fail("js/config.js must not hold a secret or JWT key.");
 if (/service_role/i.test(configJs)) fail("js/config.js must not mention a service-role key value.");
 
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");

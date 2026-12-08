@@ -4,6 +4,6 @@
    Never put a service-role key, or any other secret, in this file.
    This site does not post to Facebook and has no analytics. */
 window.GAG_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://oiousqgzqcjanikglkxl.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IJHa5taHcttV2DSZq45fWQ_bVbRDbA2"
 };

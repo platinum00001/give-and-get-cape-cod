@@ -517,6 +517,24 @@
     saveState();
   }
 
+  function flushQueue() {
+    var state = loadState();
+    if (!client || mode !== "remote" || !state.queue.length) return Promise.resolve();
+    var pending = state.queue.slice();
+    state.queue = [];
+    saveState();
+    var chain = Promise.resolve();
+    pending.forEach(function (item) {
+      chain = chain.then(function () {
+        return callRpc(item.kind, item.args).catch(function () {
+          loadState().queue.push(item);
+          saveState();
+        });
+      });
+    });
+    return chain;
+  }
+
   function saveListing(input) {
     if (trim(input && input.honeypot)) return Promise.resolve({ ok: true, ignored: true });
     var checked = validateListing(input || {});
@@ -833,9 +851,9 @@
       live = "polling";
       var seconds = 30;
       pollTimer = global.setInterval(function () {
-        pullRemote().then(emit).catch(function () { /* keep the last board */ });
+        pullRemote().then(flushQueue).then(emit).catch(function () { /* keep the last board */ });
       }, seconds * 1000);
-      return getSnapshot();
+      return flushQueue().then(getSnapshot, getSnapshot);
     }).catch(function () {
       mode = "error";
       live = "off";
